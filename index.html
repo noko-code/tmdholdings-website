@@ -546,7 +546,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const sectors=["Eyewear","Fashion accessories","Retail","Wholesale and distribution","Creative consulting","Import and trade","Business finance advisory"];
 const companies={
   orme:{n:1,name:"Orme and Meko",legal:"Orme and Meko (Pty) Ltd",role:"Brands, design and retail",icon:"eye",
-    over:"Orme and Meko is the creative house of the group. It designs eyewear and accessories with an African point of view and a world standard of craft. What began as one gallery store on Stanley Avenue now supplies optometrists, retailers and distributors, and exports to more than 20 countries. Its consulting practice helps other brands buy better and build stronger collections.",
+    over:"Orme and Meko is a creative house. It designs eyewear and accessories with an African point of view and a world standard of craft. What began as one gallery store on Stanley Avenue now supplies optometrists, retailers and distributors, and exports to more than 20 countries. Its consulting practice helps other brands buy better and build stronger collections.",
     what:["Designer optical frames and sunglasses","Leather handbags and a women's optical line","Its own gallery store and retail kiosks","Wholesale to optometrists, retailers and distributors","Exports to more than 20 countries","Creative consulting on buying strategy and collections","Custom eyewear design for other brands"],
     facts:[["Brands","Lombia (including Orme Atelier), AMIE"],["Capabilities","Design, retail, wholesale, consulting"],["Exports to","More than 20 countries"],["Sector","Eyewear and accessories"]]},
   mgp:{n:2,name:"Malatjie Growth Partners",legal:"Malatjie Growth Partners (Pty) Ltd, trading as Yoh! Capital",role:"Funding readiness",icon:"bars",
@@ -554,21 +554,21 @@ const companies={
     what:["Credit and compliance checks before an application","Monthly management accounts","Documents that funders ask for","Introductions to a panel of debt funders"],
     facts:[["Trades as","Yoh! Capital"],["Services","Credit, compliance, accounts, funder introductions"],["Funding type","Debt funding, facilitated only"],["Works with","Businesses in every sector"]]},
   altera:{n:3,name:"Altera Retail Solutions",legal:"Altera Retail Solutions (Pty) Ltd",role:"Import and trade",icon:"box",
-    over:"Altera Retail Solutions is the group's trade engine. It buys directly from international manufacturers, manages freight, duties and landed costs, and clears every shipment through customs. Stock goes straight to Orme and Meko, so Altera holds none, which keeps the chain lean and every cost in view.",
-    what:["Registered importer with South African customs","Orders placed with international manufacturers","Freight, duties and landed cost control","Stock passes straight through to Orme and Meko"],
-    facts:[["Capabilities","Sourcing, freight, duties, customs clearance"],["Role","Buyer and importer for the group"],["Sector","Import and trade"]]}
+    over:"Altera Retail Solutions is a sourcing and import business. It buys directly from international manufacturers, manages freight, duties and landed costs, and clears every shipment through customs, keeping every cost in view from the factory to the shelf.",
+    what:["Registered importer with South African customs","Sourcing from international manufacturers","Freight, duties and landed cost control","Customs clearance for every shipment"],
+    facts:[["Capabilities","Sourcing, freight, duties, customs clearance"],["Services","Sourcing and importing"],["Sector","Import and trade"]]}
 };
 const brands=[
   {name:"Lombia",co:"orme",bg:"#641623",fg:"#fff",text:"African designer eyewear and optical frames. Orme Atelier is part of Lombia.",sec:["Eyewear","Retail","Wholesale and distribution","Creative consulting"],link:"https://lombia-jhb.com",label:"Visit Lombia"},
   {name:"AMIE",co:"orme",bg:"#231f20",fg:"#fff",text:"Leather handbags and a women's optical eyewear line.",sec:["Fashion accessories","Eyewear","Retail","Wholesale and distribution"],link:"https://amie-jhb.com/",label:"AMIE website"},
   {name:"Yoh! Capital",co:"mgp",bg:"#151515",fg:"#fff",text:"Funding readiness for business owners close to funding.",sec:["Business finance advisory"],link:"https://yohcapital.co.za",label:"Visit Yoh! Capital"},
-  {name:"Altera",co:"altera",bg:"#0B1324",fg:"#fff",text:"The group's buyer and importer.",sec:["Import and trade"],company:true}
+  {name:"Altera",co:"altera",bg:"#0B1324",fg:"#fff",text:"Sourcing, importing and customs clearance.",sec:["Import and trade"],company:true}
 ];
 const chapters=[
   {t:"One store",p:"It began with a single gallery store on Stanley Avenue and a belief that African eyewear could stand beside the world's best. Orme and Meko built Lombia there, frame by frame."},
   {t:"The world",p:"Word travelled. Lombia now reaches optometrists, retailers and distributors, and exports to more than 20 countries."},
-  {t:"Trade",p:"To buy directly and keep every cost in view, the group set up Altera Retail Solutions to import straight from international manufacturers."},
-  {t:"Capital",p:"Drawing on what it takes to raise funding, the group launched Yoh! Capital through Malatjie Growth Partners, to help other owners get ready for funders."},
+  {t:"Trade",p:"Altera Retail Solutions joined, sourcing directly from international manufacturers and clearing every shipment through customs."},
+  {t:"Capital",p:"Yoh! Capital opened its doors to help business owners get ready for funding and meet the right funders."},
   {t:"Giving back",p:"The Isiboniso Foundation turns the group's success into clear sight for people left behind, with free prescription glasses and community work."},
   {t:"Holding",p:"TMD Holdings now brings the three companies together under one family name, built to be handed on to the next generation.",now:true}
 ];
@@ -576,7 +576,7 @@ const who=[
   {b:"Retailer or optometrist",s:"Stock our eyewear or bags",to:"Orme and Meko",why:"Orme and Meko handles wholesale for Lombia, AMIE and our other brands."},
   {b:"Business owner",s:"Get ready for funding",to:"Yoh! Capital",why:"Yoh! Capital helps you fix what stands between you and a funder."},
   {b:"Funder",s:"Join our funder panel",to:"Yoh! Capital",why:"Yoh! Capital introduces funding-ready businesses to its panel of funders."},
-  {b:"Manufacturer or supplier",s:"Supply the group",to:"Altera Retail Solutions",why:"Altera places the group's orders with makers abroad."},
+  {b:"Business that imports",s:"Sourcing and importing",to:"Altera Retail Solutions",why:"Altera sources from manufacturers abroad and handles freight, duties and customs."},
   {b:"Brand or business",s:"Creative consulting",to:"Orme and Meko",why:"Orme and Meko's consulting practice advises on buying and collections."},
   {b:"Media or other",s:"Anything else",to:"TMD Holdings, the group office",why:"Your message reaches the group office."}
 ];
@@ -738,9 +738,9 @@ function build(id){
       `<p class="lead">${esc(c.over)}</p>
        <div class="stats">${c.facts.map((f,i)=>`<div class="stat"><small>${esc(f[0])}</small><strong>${esc(f[1])}</strong></div>`).join("")}</div>
        <h3>What it does</h3><ul class="svc">${c.what.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
-       <h3>Brands</h3>${own.length?`<div class="minis">${own.map(miniCard).join("")}</div>`:`<p class="lead">Altera trades under its own name and holds no consumer brands. It buys and imports the stock behind the group's brands.</p>`}`,id);
+       <h3>Brands</h3>${own.length?`<div class="minis">${own.map(miniCard).join("")}</div>`:`<p class="lead">Altera trades under its own name.</p>`}`,id);
   }
-  if(id==="brands")return frameHTML("Destination 04 · Portfolio","Brands and sectors","Three brands and the companies behind them, across seven sectors.",
+  if(id==="brands")return frameHTML("Destination 04 · Portfolio","Brands and sectors","Our brands and businesses, across seven sectors.",
     `<div class="chips" id="chips" role="group" aria-label="Filter by sector">${["All",...sectors].map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${s==="All"}">${s==="All"?"All sectors":esc(s)}</button>`).join("")}</div><p id="count" aria-live="polite"></p><div class="minis" id="bgrid">${brands.map(miniCard).join("")}</div>`,id);
   if(id==="story")return frameHTML("Destination 05 · Legacy","The first generation","One store, one family, and a group built to be carried forward.",
     `<div class="timeline">${chapters.map((c,i)=>`<div class="tl${c.now?" now":""}"><small>Chapter ${i+1}</small><h4>${esc(c.t)}</h4><p>${esc(c.p)}</p></div>`).join("")}</div>
