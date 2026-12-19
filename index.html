@@ -446,6 +446,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #ff5a4f;outline-offset:3p
 .hero h1{font-size:clamp(30px,8.4vw,40px);line-height:1.08}
 #say{font-size:15px;line-height:1.55}
 .logos{position:relative;z-index:2}
+.dock .pill.visit{border-color:var(--red);color:var(--red);font-weight:600}
+.dock .pill.visit:hover,.dock .pill.visit:focus-visible{background:var(--red);color:#fff}
 .bottom{padding-bottom:max(14px,env(safe-area-inset-bottom))}
 }
 @media(max-width:760px) and (max-height:700px){#say{font-size:14px;line-height:1.45}}
@@ -528,6 +530,7 @@ header .pill.red{padding:0 11px;letter-spacing:.1em}
     <a class="pill" href="#brands">Brands and sectors</a>
     <a class="pill" href="#story">Our story</a>
     <a class="pill" href="#impact">Foundation and impact</a>
+    <a class="pill visit" href="https://altera-sourcing.com/" target="_blank" rel="noopener">Visit Altera ↗</a>
     <a class="pill" href="#contact">Contact</a>
   </nav>
   <form id="cmd" role="search" aria-label="Ask the TMD guide">
