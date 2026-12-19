@@ -562,7 +562,7 @@ const brands=[
   {name:"Lombia",co:"orme",bg:"#641623",fg:"#fff",text:"African designer eyewear and optical frames. Orme Atelier is part of Lombia.",sec:["Eyewear","Retail","Wholesale and distribution","Creative consulting"],link:"https://lombia-jhb.com",label:"Visit Lombia"},
   {name:"AMIE",co:"orme",bg:"#231f20",fg:"#fff",text:"Leather handbags and a women's optical eyewear line.",sec:["Fashion accessories","Eyewear","Retail","Wholesale and distribution"],link:"https://amie-jhb.com/",label:"AMIE website"},
   {name:"Yoh! Capital",co:"mgp",bg:"#151515",fg:"#fff",text:"Funding readiness for business owners close to funding.",sec:["Business finance advisory"],link:"https://yohcapital.co.za",label:"Visit Yoh! Capital"},
-  {name:"Altera",co:"altera",bg:"#0B1324",fg:"#fff",text:"Sourcing, importing and customs clearance.",sec:["Import and trade"],company:true}
+  {name:"Altera",co:"altera",bg:"#0B1324",fg:"#fff",text:"Sourcing, importing and customs clearance.",sec:["Import and trade"],company:true,link:"https://altera-sourcing.com/",label:"Visit Altera"}
 ];
 const chapters=[
   {t:"One store",p:"It began with a single gallery store on Stanley Avenue and a belief that African eyewear could stand beside the world's best. Orme and Meko built Lombia there, frame by frame."},
@@ -738,7 +738,7 @@ function build(id){
       `<p class="lead">${esc(c.over)}</p>
        <div class="stats">${c.facts.map((f,i)=>`<div class="stat"><small>${esc(f[0])}</small><strong>${esc(f[1])}</strong></div>`).join("")}</div>
        <h3>What it does</h3><ul class="svc">${c.what.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
-       <h3>Brands</h3>${own.length?`<div class="minis">${own.map(miniCard).join("")}</div>`:`<p class="lead">Altera trades under its own name.</p>`}`,id);
+       <h3>Brands</h3>${own.length?`<div class="minis">${own.map(miniCard).join("")}</div>`:`<p class="lead">Altera trades under its own name.</p>`}${brands.filter(b=>b.co===id&&b.company&&b.link).map(b=>`<p><a class="pill red" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(b.label)} website ↗</a></p>`).join("")}`,id);
   }
   if(id==="brands")return frameHTML("Destination 04 · Portfolio","Brands and sectors","Our brands and businesses, across seven sectors.",
     `<div class="chips" id="chips" role="group" aria-label="Filter by sector">${["All",...sectors].map(s=>`<button class="chip" data-s="${esc(s)}" aria-pressed="${s==="All"}">${s==="All"?"All sectors":esc(s)}</button>`).join("")}</div><p id="count" aria-live="polite"></p><div class="minis" id="bgrid">${brands.map(miniCard).join("")}</div>`,id);
